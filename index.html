@@ -3,97 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sophie Dashboard</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Empire Command Center | MattySells.Vegas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="bg-dark text-white text-center py-3">
-        <h1 class="display-4">Sophie Dashboard</h1>
-    </header>
+    <div class="empire-header">
+        <div class="container text-center py-4">
+            <span class="badge-empire">⚡ Chief of Operations Command Terminal</span>
+            <h1 class="display-5 fw-900 text-uppercase">MattySells.Vegas Empire Hub</h1>
+            <p class="text-muted">Real-Time Operational Pulse: Seamless Flooring • MMG Painting • CoachingBio.com • MSV</p>
+        </div>
+    </div>
 
     <div class="container my-4">
         <div class="row">
-            <!-- Module 1: Personal / MSV Operations -->
+            <!-- Module 1: Seamless Flooring -->
             <div class="col-md-6 mb-4">
-                <section id="module-msv" class="p-3 bg-light rounded shadow-sm h-100">
-                    <h2 class="mb-3 text-primary">Personal / MSV Operations</h2>
-                    <ul class="list-group">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Personal Task Count: <span id="msv-task-count" class="badge bg-secondary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Team Efficiency Score: <span id="msv-efficiency" class="badge bg-secondary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Current Projects % Complete: <span id="msv-projects-complete" class="badge bg-secondary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Open Invoices: <span id="msv-open-invoices" class="badge bg-secondary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Social Media Engagement: <span id="msv-social-engagement" class="badge bg-secondary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Website Traffic (MSV): <span id="msv-website-traffic" class="badge bg-secondary rounded-pill">Loading...</span></li>
+                <div class="module-card seamless-card">
+                    <h3 class="module-title">Seamless Flooring (Las Vegas)</h3>
+                    <ul class="metric-list">
+                        <li><span>Active Properties Monitored:</span> <span class="badge-val">155 Properties</span></li>
+                        <li><span>HubSpot CRM Sync:</span> <span class="badge-val text-success">Active (Portal 245522352)</span></li>
+                        <li><span>Key Builders Active:</span> <span class="badge-val">Ovation, Nevada HAND, B&H</span></li>
+                        <li><span>Monthly Visit Schedule:</span> <span class="badge-val">Active (25-35 day cycle)</span></li>
                     </ul>
-                </section>
+                </div>
             </div>
 
-            <!-- Module 2: MMG Operations -->
+            <!-- Module 2: MMG Painting & Contracting -->
             <div class="col-md-6 mb-4">
-                <section id="module-mmg" class="p-3 bg-light rounded shadow-sm h-100">
-                    <h2 class="mb-3 text-success">MMG Painting & Contracting</h2>
-                    <ul class="list-group">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Active Projects: <span id="mmg-active-projects" class="badge bg-info text-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Projects in Pipeline: <span id="mmg-projects-pipeline" class="badge bg-info text-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Total Revenue YTD: <span id="mmg-revenue-ytd" class="badge bg-info text-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Project Completion Rate: <span id="mmg-completion-rate" class="badge bg-info text-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Client Satisfaction Score: <span id="mmg-satisfaction-score" class="badge bg-info text-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Crew Utilization: <span id="mmg-crew-utilization" class="badge bg-info text-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Material Spend YTD: <span id="mmg-material-spend" class="badge bg-info text-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Open Invoices (MMG): <span id="mmg-open-invoices" class="badge bg-info text-dark rounded-pill">Loading...</span></li>
+                <div class="module-card mmg-card">
+                    <h3 class="module-title">MMG Painting & Contracting</h3>
+                    <ul class="metric-list">
+                        <li><span>Active Phone Line:</span> <span class="badge-val">Google Voice 702-518-8810</span></li>
+                        <li><span>Email Protocol:</span> <span class="badge-val text-warning">Draft-Only Enforcement</span></li>
+                        <li><span>HubSpot Pipelines:</span> <span class="badge-val">Sales & WIP Active</span></li>
+                        <li><span>Socialmonials AI:</span> <span class="badge-val text-success">Workspace 21655 Connected</span></li>
                     </ul>
-                </section>
+                </div>
             </div>
         </div>
 
         <div class="row">
-            <!-- Module 3: Seamless Operations -->
+            <!-- Module 3: CoachingBio.com -->
             <div class="col-md-6 mb-4">
-                <section id="module-seamless" class="p-3 bg-light rounded shadow-sm h-100">
-                    <h2 class="mb-3 text-warning">Seamless CRM (My Properties)</h2>
-                    <ul class="list-group">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">HubSpot Companies (My Tags): <span id="seamless-hubspot-companies" class="badge bg-primary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">HubSpot Deals (Open for My Properties): <span id="seamless-hubspot-deals" class="badge bg-primary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">HubSpot Tasks (Overdue for My Properties): <span id="seamless-hubspot-tasks" class="badge bg-primary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">HubSpot Engagements (My Properties, Last 7 Days): <span id="seamless-hubspot-engagements" class="badge bg-primary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">New Properties Prospecting (My Own This Week): <span id="seamless-new-prospects" class="badge bg-primary rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Properties in Active Negotiation (My Own): <span id="seamless-active-negotiation" class="badge bg-primary rounded-pill">Loading...</span></li>
+                <div class="module-card coaching-card">
+                    <h3 class="module-title">CoachingBio.com (Digital Authority)</h3>
+                    <ul class="metric-list">
+                        <li><span>Live Deployment:</span> <span class="badge-val text-success">Netlify (coachingbio.com)</span></li>
+                        <li><span>Supabase Storage:</span> <span class="badge-val">Configured & Ready</span></li>
+                        <li><span>Monetization Tiers:</span> <span class="badge-val">Rookie / All-Star / Grand Slam</span></li>
+                        <li><span>Recruiting Funnel:</span> <span class="badge-val text-success">Active Live Squeeze Page</span></li>
                     </ul>
-                </section>
+                </div>
             </div>
 
-            <!-- Module 4: Coachingbio.com Metrics -->
+            <!-- Module 4: Personal / MSV Operations -->
             <div class="col-md-6 mb-4">
-                <section id="module-coachingbio" class="p-3 bg-light rounded shadow-sm h-100">
-                    <h2 class="mb-3 text-danger">Coachingbio.com Metrics</h2>
-                    <ul class="list-group">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Coaching New Signups: <span id="coaching-new-signups" class="badge bg-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Coaching Active Users: <span id="coaching-active-users" class="badge bg-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Coaching Course Completions: <span id="coaching-course-completions" class="badge bg-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Coaching Avg. Session Duration: <span id="coaching-avg-session" class="badge bg-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Coaching Feedback Score: <span id="coaching-feedback-score" class="badge bg-dark rounded-pill">Loading...</span></li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">Coaching Conversion Rate: <span id="coaching-conversion-rate" class="badge bg-dark rounded-pill">Loading...</span></li>
+                <div class="module-card msv-card">
+                    <h3 class="module-title">MSV & The Rock Baseball Club</h3>
+                    <ul class="metric-list">
+                        <li><span>The Rock (Summerlin):</span> <span class="badge-val">14U, 16U, 18U Varsity</span></li>
+                        <li><span>Sponsor Outreach:</span> <span class="badge-val">Commercial Ad Packages</span></li>
+                        <li><span>System RAM Load:</span> <span class="badge-val text-success">15.9 GiB Opt (NucBox K8 Plus)</span></li>
+                        <li><span>Open Loops Status:</span> <span class="badge-val text-warning">Active Tracking</span></li>
                     </ul>
-                </section>
+                </div>
             </div>
         </div>
 
-        <!-- Central Logs section - spanning full width below modules -->
-        <section id="logs" class="p-3 bg-light rounded shadow-sm mb-4">
-            <h2 class="mb-3">Recent Logs</h2>
-            <div id="log-output" class="bg-white border p-3 rounded" style="min-height: 100px; overflow-y: auto;">
-                <!-- Log entries will be loaded here by script.js -->
-                <p>No logs available yet.</p>
+        <!-- Central Logs & Command Pulse -->
+        <div class="module-card logs-card p-4">
+            <h3 class="module-title mb-3">Operational Dispatch & System Pulse</h3>
+            <div id="log-output" class="log-console">
+                [SYSTEM READY] Empire Dashboard online. All agents synchronized across NucBox K8 Plus architecture.
             </div>
-        </section>
-
+        </div>
     </div>
 
-    <!-- Bootstrap JS (Popper.js first, then Bootstrap JS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlco4sjoZ5nqwkXwh/zfgfgQYV4yTCHwR+igS+qgePfS4N" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
