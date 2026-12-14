@@ -1,31 +1,32 @@
 :root {
-    --bg-dark: #0a0b0e;
+    --bg-dark: #06080d;
     --bg-module: #12141c;
-    --text-light: #f3f4f6;
-    --text-muted: #9ca3af;
+    --text-light: #ffffff;
+    --text-muted: #d1d5db;
     --red-accent: #e53935;
     --gold-accent: #f59e0b;
     --blue-accent: #2563eb;
-    --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+    --border-thin: 1px solid rgba(255, 255, 255, 0.15);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
 body {
     background-color: var(--bg-dark);
     color: var(--text-light);
     min-height: 100vh;
-    padding-bottom: 3rem;
+    padding-bottom: 4rem;
 }
 .empire-header {
-    background: linear-gradient(135deg, #12141c 0%, #0a0b0e 100%);
+    background: #12141c;
     border-bottom: var(--border-thin);
-    padding: 2rem 0;
+    padding: 2.5rem 0;
     margin-bottom: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
 }
 .badge-empire {
     display: inline-block;
-    background: rgba(229, 57, 53, 0.15);
+    background: rgba(229, 57, 53, 0.2);
     color: var(--red-accent);
-    border: 1px solid rgba(229, 57, 53, 0.3);
+    border: 1px solid rgba(229, 57, 53, 0.4);
     padding: 0.4rem 1.2rem;
     border-radius: 50px;
     font-weight: 800;
@@ -34,17 +35,21 @@ body {
     letter-spacing: 1.5px;
     margin-bottom: 1rem;
 }
-h1 { font-weight: 900; letter-spacing: 1px; }
+h1 { font-weight: 900; letter-spacing: 1px; color: #ffffff; }
+p, .text-muted { color: var(--text-muted) !important; }
+
+.container {
+    max-width: 1000px !important;
+}
+
 .module-card {
     background-color: var(--bg-module);
     border: var(--border-thin);
     border-radius: 16px;
     padding: 2rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
     height: 100%;
-    transition: transform 0.2s;
 }
-.module-card:hover { transform: translateY(-3px); }
 .seamless-card { border-top: 4px solid var(--gold-accent); }
 .mmg-card { border-top: 4px solid var(--blue-accent); }
 .coaching-card { border-top: 4px solid var(--red-accent); }
@@ -57,26 +62,30 @@ h1 { font-weight: 900; letter-spacing: 1px; }
     text-transform: uppercase;
     margin-bottom: 1.5rem;
     letter-spacing: 0.5px;
+    color: #ffffff;
 }
 .metric-list { list-style: none; }
 .metric-list li {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
     font-size: 0.95rem;
+    color: var(--text-light);
 }
 .metric-list li:last-child { border-bottom: none; }
 .badge-val {
-    background: rgba(255,255,255,0.06);
-    padding: 0.3rem 0.8rem;
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+    padding: 0.35rem 0.9rem;
     border-radius: 6px;
     font-weight: 700;
     font-size: 0.85rem;
+    border: 1px solid rgba(255,255,255,0.1);
 }
 .log-console {
-    background: #0a0b0e;
+    background: #06080d;
     border: var(--border-thin);
     border-radius: 10px;
     padding: 1.25rem;
