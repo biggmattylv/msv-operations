@@ -11,11 +11,11 @@
             --bg-stadium: #06080d;
             --field-green: #0d2818;
             --base-white: #f3f4f6;
-            --text-muted: #9ca3af;
+            --text-muted: #d1d5db;
             --red-accent: #e53935;
             --gold-accent: #f59e0b;
             --blue-accent: #2563eb;
-            --border-thin: 1px solid rgba(255, 255, 255, 0.1);
+            --border-thin: 1px solid rgba(255, 255, 255, 0.15);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
         body {
@@ -34,9 +34,9 @@
         }
         .stadium-badge {
             display: inline-block;
-            background: rgba(245, 158, 11, 0.15);
+            background: rgba(245, 158, 11, 0.2);
             color: var(--gold-accent);
-            border: 1px solid rgba(245, 158, 11, 0.3);
+            border: 1px solid rgba(245, 158, 11, 0.4);
             padding: 0.4rem 1.4rem;
             border-radius: 50px;
             font-weight: 800;
@@ -45,11 +45,11 @@
             letter-spacing: 2px;
             margin-bottom: 1.2rem;
         }
-        h1 { font-size: 3.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; }
+        h1 { font-size: 3.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; color: #ffffff; }
         .subtitle { font-size: 1.2rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
 
         .container { max-width: 1200px; margin: 3rem auto; padding: 0 1rem; }
-        .section-title { font-size: 2rem; font-weight: 900; text-transform: uppercase; text-align: center; margin-bottom: 3rem; letter-spacing: 1.5px; }
+        .section-title { font-size: 2rem; font-weight: 900; text-transform: uppercase; text-align: center; margin-bottom: 3rem; letter-spacing: 1.5px; color: #ffffff; }
 
         /* Diamond Infield Layout */
         .baseball-diamond {
@@ -68,7 +68,8 @@
 
         .base-card {
             position: absolute;
-            background: #12141c;
+            background: rgba(18, 20, 28, 0.95);
+            backdrop-filter: blur(10px);
             border: var(--border-thin);
             border-radius: 14px;
             padding: 1.5rem;
@@ -81,7 +82,7 @@
         }
         .base-card:hover { transform: translateY(-5px) scale(1.03); border-color: var(--gold-accent); color: var(--base-white); }
         
-        .base-card h4 { font-size: 1.1rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .base-card h4 { font-size: 1.1rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; color: #ffffff; }
         .base-card p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; }
         .base-tag { display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px; }
 
@@ -91,29 +92,34 @@
         .second-base { top: 20px; left: calc(50% - 120px); border-top: 4px solid #10b981; }
         .third-base { top: calc(50% - 75px); left: 30px; border-top: 4px solid var(--blue-accent); }
 
-        /* Dugouts (On-Deck Projects) */
+        /* Dugouts (Interactive Open Loops Across All Channels) */
         .dugouts-section {
-            background: #12141c;
+            background: rgba(18, 20, 28, 0.95);
+            backdrop-filter: blur(10px);
             border: var(--border-thin);
             border-radius: 20px;
             padding: 2.5rem;
             margin-bottom: 3rem;
             border-top: 4px solid var(--blue-accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
         }
         .dugout-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
             margin-top: 1.5rem;
         }
         .dugout-item {
-            background: rgba(255,255,255,0.03);
+            background: rgba(255,255,255,0.04);
             border: var(--border-thin);
             border-radius: 12px;
             padding: 1.25rem;
         }
         .dugout-item h5 { font-size: 1rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--gold-accent); }
         .dugout-item p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0; }
+        .form-check-input { background-color: #06080d; border-color: rgba(255,255,255,0.3); }
+        .form-check-input:checked { background-color: #10b981; border-color: #10b981; }
+        .completed-task { opacity: 0.5; text-decoration: line-through; }
 
         footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 3rem; border-top: var(--border-thin); padding-top: 2rem; }
         footer a { color: var(--gold-accent); text-decoration: none; font-weight: 700; }
@@ -123,7 +129,7 @@
     <div class="stadium-header">
         <span class="stadium-badge">⚾ MattySells.Vegas Stadium & Empire Homebase</span>
         <h1>The Diamond & Ventures</h1>
-        <p class="subtitle">Las Vegas Enterprise Infield & On-Deck Operations</p>
+        <p class="subtitle">Las Vegas Enterprise Infield & Active Open Loops</p>
     </div>
 
     <div class="container">
@@ -133,53 +139,109 @@
         <div class="baseball-diamond">
             <!-- Home Plate: CoachingBio -->
             <a href="https://coachingbio.com" target="_blank" class="base-card home-plate">
-                <span class="base-tag" style="background: rgba(229,57,53,0.2); color: var(--red-accent);">Home Plate</span>
+                <span class="base-tag" style="background: rgba(229,57,53,0.25); color: var(--red-accent);">Home Plate</span>
                 <h4>CoachingBio.com</h4>
                 <p>Digital Authority Cards & Scouting Platform for Athletes & Coaches.</p>
             </a>
 
             <!-- First Base: Seamless Flooring -->
             <a href="https://seamlessflooring.com" target="_blank" class="base-card first-base">
-                <span class="base-tag" style="background: rgba(245,158,11,0.2); color: var(--gold-accent);">1st Base</span>
+                <span class="base-tag" style="background: rgba(245,158,11,0.25); color: var(--gold-accent);">1st Base</span>
                 <h4>Seamless Flooring</h4>
                 <p>Commercial Multifamily Flooring & General Contractor Baseline.</p>
             </a>
 
             <!-- Second Base: MSV & The Rock -->
             <a href="https://therocklv.org" target="_blank" class="base-card second-base">
-                <span class="base-tag" style="background: rgba(16,185,129,0.2); color: #10b981;">2nd Base</span>
+                <span class="base-tag" style="background: rgba(16,185,129,0.25); color: #10b981;">2nd Base</span>
                 <h4>MSV & The Rock</h4>
                 <p>Personal Enterprise Hub & Summerlin Youth Baseball Development.</p>
             </a>
 
             <!-- Third Base: MMG Painting -->
             <a href="https://coachingbio.netlify.app/mmg-painting-audit" target="_blank" class="base-card third-base">
-                <span class="base-tag" style="background: rgba(37,99,235,0.2); color: var(--blue-accent);">3rd Base</span>
+                <span class="base-tag" style="background: rgba(37,99,235,0.25); color: var(--blue-accent);">3rd Base</span>
                 <h4>MMG Painting</h4>
                 <p>Commercial Property Coatings, Sun Protection & Restoration.</p>
             </a>
         </div>
 
-        <!-- Dugouts (On-Deck Projects) -->
+        <!-- Dugouts (Interactive Open Loops Across All Channels) -->
         <div class="dugouts-section">
-            <h3 class="section-title" style="margin-bottom: 1rem; font-size: 1.5rem;">🏟️ The Dugout (On-Deck Projects)</h3>
-            <p class="text-center text-muted mb-4">Strategic growth engines currently warming up in the bullpen.</p>
+            <h3 class="section-title" style="margin-bottom: 1rem; font-size: 1.5rem;">🏟️ The Dugout & Active Open Loops</h3>
+            <p class="text-center text-muted mb-4">Check off items as completed. States are saved automatically in your browser.</p>
             
             <div class="dugout-grid">
-                <div class="dugout-item">
-                    <h5>Engine 1 Recruiting Agency</h5>
-                    <p>Automated funnel builder for elite high school baseball recruits & college placement.</p>
+                <div class="dugout-item" id="item-loop1">
+                    <div class="form-check">
+                        <input class="form-check-input loop-check" type="checkbox" id="loop1" onchange="toggleLoop(1)">
+                        <label class="form-check-label fw-bold text-white ms-2" for="loop1">Engine 1 Recruiting Agency</label>
+                    </div>
+                    <p class="mt-2 mb-0 ps-4">Automated funnel builder & landing pages for elite high school baseball recruits.</p>
                 </div>
-                <div class="dugout-item">
-                    <h5>HubSpot CRM Multi-Brand Loop</h5>
-                    <p>Automated task scheduling, property check-ins, and Telegram field reporting.</p>
+                <div class="dugout-item" id="item-loop2">
+                    <div class="form-check">
+                        <input class="form-check-input loop-check" type="checkbox" id="loop2" onchange="toggleLoop(2)">
+                        <label class="form-check-label fw-bold text-white ms-2" for="loop2">HubSpot CRM Multi-Brand Loop</label>
+                    </div>
+                    <p class="mt-2 mb-0 ps-4">Property check-ins (155 LV properties), task scheduling & Telegram reporting.</p>
                 </div>
-                <div class="dugout-item">
-                    <h5>Socialmonials AI Publishing</h5>
-                    <p>Cross-brand automated social media syndication across all 5 active workspaces.</p>
+                <div class="dugout-item" id="item-loop3">
+                    <div class="form-check">
+                        <input class="form-check-input loop-check" type="checkbox" id="loop3" onchange="toggleLoop(3)">
+                        <label class="form-check-label fw-bold text-white ms-2" for="loop3">Socialmonials AI Publishing</label>
+                    </div>
+                    <p class="mt-2 mb-0 ps-4">Cross-brand automated social media syndication across all 5 workspaces.</p>
+                </div>
+                <div class="dugout-item" id="item-loop4">
+                    <div class="form-check">
+                        <input class="form-check-input loop-check" type="checkbox" id="loop4" onchange="toggleLoop(4)">
+                        <label class="form-check-label fw-bold text-white ms-2" for="loop4">CoachingBio.com Scaling</label>
+                    </div>
+                    <p class="mt-2 mb-0 ps-4">Expanding coach roster, digital authority cards & paid tier billing.</p>
+                </div>
+                <div class="dugout-item" id="item-loop5">
+                    <div class="form-check">
+                        <input class="form-check-input loop-check" type="checkbox" id="loop5" onchange="toggleLoop(5)">
+                        <label class="form-check-label fw-bold text-white ms-2" for="loop5">The Rock Baseball Club</label>
+                    </div>
+                    <p class="mt-2 mb-0 ps-4">Summerlin travel team prep (14U, 16U, 18U) & commercial sponsor packages.</p>
+                </div>
+                <div class="dugout-item" id="item-loop6">
+                    <div class="form-check">
+                        <input class="form-check-input loop-check" type="checkbox" id="loop6" onchange="toggleLoop(6)">
+                        <label class="form-check-label fw-bold text-white ms-2" for="loop6">MMG Painting & Contracting</label>
+                    </div>
+                    <p class="mt-2 mb-0 ps-4">Automating property estimates, sun protection bids & draft email protocol.</p>
                 </div>
             </div>
         </div>
+
+        <script>
+            function toggleLoop(id) {
+                const cb = document.getElementById('loop' + id);
+                const item = document.getElementById('item-loop' + id);
+                if (cb.checked) {
+                    item.classList.add('completed-task');
+                    localStorage.setItem('loop_' + id, 'true');
+                } else {
+                    item.classList.remove('completed-task');
+                    localStorage.setItem('loop_' + id, 'false');
+                }
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                for (let i = 1; i <= 6; i++) {
+                    const saved = localStorage.getItem('loop_' + i);
+                    const cb = document.getElementById('loop' + i);
+                    const item = document.getElementById('item-loop' + i);
+                    if (saved === 'true') {
+                        cb.checked = true;
+                        item.classList.add('completed-task');
+                    }
+                }
+            });
+        </script>
 
         <footer>
             <p>&copy; 2026 Matty Evans / MattySells.Vegas. All Rights Reserved. • <a href="admin.html">🔒 Enter Operations Admin Back-End</a></p>
