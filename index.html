@@ -3,87 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Empire Command Center | MattySells.Vegas</title>
+    <title>Matty Evans | Empire Stadium Homebase (Las Vegas)</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg-stadium: #06080d;
+            --field-green: #0d2818;
+            --base-white: #f3f4f6;
+            --text-muted: #9ca3af;
+            --red-accent: #e53935;
+            --gold-accent: #f59e0b;
+            --blue-accent: #2563eb;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body {
+            background-color: var(--bg-stadium);
+            color: var(--base-white);
+            min-height: 100vh;
+            padding-bottom: 4rem;
+            overflow-x: hidden;
+        }
+        .stadium-header {
+            background: linear-gradient(rgba(13, 40, 24, 0.9), rgba(6, 8, 13, 0.95)), center/cover no-repeat fixed;
+            border-bottom: 3px solid var(--gold-accent);
+            padding: 4rem 1rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+        .stadium-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold-accent);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 0.4rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.2rem;
+        }
+        h1 { font-size: 3.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; }
+        .subtitle { font-size: 1.2rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        .container { max-width: 1200px; margin: 3rem auto; padding: 0 1rem; }
+        .section-title { font-size: 2rem; font-weight: 900; text-transform: uppercase; text-align: center; margin-bottom: 3rem; letter-spacing: 1.5px; }
+
+        /* Diamond Infield Layout */
+        .baseball-diamond {
+            position: relative;
+            max-width: 800px;
+            height: 480px;
+            margin: 0 auto 4rem auto;
+            background: radial-gradient(circle, #133a22 0%, #0d2818 70%);
+            border-radius: 40px;
+            border: 2px solid rgba(245, 158, 11, 0.3);
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.7), 0 20px 40px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .base-card {
+            position: absolute;
+            background: #12141c;
+            border: var(--border-thin);
+            border-radius: 14px;
+            padding: 1.5rem;
+            width: 240px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            transition: transform 0.3s, border-color 0.3s;
+            text-decoration: none;
+            color: var(--base-white);
+        }
+        .base-card:hover { transform: translateY(-5px) scale(1.03); border-color: var(--gold-accent); color: var(--base-white); }
+        
+        .base-card h4 { font-size: 1.1rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .base-card p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; }
+        .base-tag { display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px; }
+
+        /* Diamond Positions */
+        .home-plate { bottom: 20px; left: calc(50% - 120px); border-top: 4px solid var(--red-accent); }
+        .first-base { top: calc(50% - 75px); right: 30px; border-top: 4px solid var(--gold-accent); }
+        .second-base { top: 20px; left: calc(50% - 120px); border-top: 4px solid #10b981; }
+        .third-base { top: calc(50% - 75px); left: 30px; border-top: 4px solid var(--blue-accent); }
+
+        /* Dugouts (On-Deck Projects) */
+        .dugouts-section {
+            background: #12141c;
+            border: var(--border-thin);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border-top: 4px solid var(--blue-accent);
+        }
+        .dugout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .dugout-item {
+            background: rgba(255,255,255,0.03);
+            border: var(--border-thin);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+        .dugout-item h5 { font-size: 1rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--gold-accent); }
+        .dugout-item p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0; }
+
+        footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 3rem; border-top: var(--border-thin); padding-top: 2rem; }
+        footer a { color: var(--gold-accent); text-decoration: none; font-weight: 700; }
+    </style>
 </head>
 <body>
-    <div class="empire-header">
-        <div class="container text-center py-4">
-            <span class="badge-empire">⚡ Chief of Operations Command Terminal</span>
-            <h1 class="display-5 fw-900 text-uppercase">MattySells.Vegas Empire Hub</h1>
-            <p class="text-muted">Real-Time Operational Pulse: Seamless Flooring • MMG Painting • CoachingBio.com • MSV</p>
-        </div>
+    <div class="stadium-header">
+        <span class="stadium-badge">⚾ MattySells.Vegas Stadium & Empire Homebase</span>
+        <h1>The Diamond & Ventures</h1>
+        <p class="subtitle">Las Vegas Enterprise Infield & On-Deck Operations</p>
     </div>
 
-    <div class="container my-4">
-        <div class="row">
-            <!-- Module 1: Seamless Flooring -->
-            <div class="col-md-6 mb-4">
-                <div class="module-card seamless-card">
-                    <h3 class="module-title">Seamless Flooring (Las Vegas)</h3>
-                    <ul class="metric-list">
-                        <li><span>Active Properties Monitored:</span> <span class="badge-val">155 Properties</span></li>
-                        <li><span>HubSpot CRM Sync:</span> <span class="badge-val text-success">Active (Portal 245522352)</span></li>
-                        <li><span>Key Builders Active:</span> <span class="badge-val">Ovation, Nevada HAND, B&H</span></li>
-                        <li><span>Monthly Visit Schedule:</span> <span class="badge-val">Active (25-35 day cycle)</span></li>
-                    </ul>
-                </div>
-            </div>
+    <div class="container">
+        <h2 class="section-title">The Infield Bases</h2>
 
-            <!-- Module 2: MMG Painting & Contracting -->
-            <div class="col-md-6 mb-4">
-                <div class="module-card mmg-card">
-                    <h3 class="module-title">MMG Painting & Contracting</h3>
-                    <ul class="metric-list">
-                        <li><span>Active Phone Line:</span> <span class="badge-val">Google Voice 702-518-8810</span></li>
-                        <li><span>Email Protocol:</span> <span class="badge-val text-warning">Draft-Only Enforcement</span></li>
-                        <li><span>HubSpot Pipelines:</span> <span class="badge-val">Sales & WIP Active</span></li>
-                        <li><span>Socialmonials AI:</span> <span class="badge-val text-success">Workspace 21655 Connected</span></li>
-                    </ul>
+        <!-- Baseball Diamond Layout -->
+        <div class="baseball-diamond">
+            <!-- Home Plate: CoachingBio -->
+            <a href="https://coachingbio.com" target="_blank" class="base-card home-plate">
+                <span class="base-tag" style="background: rgba(229,57,53,0.2); color: var(--red-accent);">Home Plate</span>
+                <h4>CoachingBio.com</h4>
+                <p>Digital Authority Cards & Scouting Platform for Athletes & Coaches.</p>
+            </a>
+
+            <!-- First Base: Seamless Flooring -->
+            <a href="https://seamlessflooring.com" target="_blank" class="base-card first-base">
+                <span class="base-tag" style="background: rgba(245,158,11,0.2); color: var(--gold-accent);">1st Base</span>
+                <h4>Seamless Flooring</h4>
+                <p>Commercial Multifamily Flooring & General Contractor Baseline.</p>
+            </a>
+
+            <!-- Second Base: MSV & The Rock -->
+            <a href="https://therocklv.org" target="_blank" class="base-card second-base">
+                <span class="base-tag" style="background: rgba(16,185,129,0.2); color: #10b981;">2nd Base</span>
+                <h4>MSV & The Rock</h4>
+                <p>Personal Enterprise Hub & Summerlin Youth Baseball Development.</p>
+            </a>
+
+            <!-- Third Base: MMG Painting -->
+            <a href="https://coachingbio.netlify.app/mmg-painting-audit" target="_blank" class="base-card third-base">
+                <span class="base-tag" style="background: rgba(37,99,235,0.2); color: var(--blue-accent);">3rd Base</span>
+                <h4>MMG Painting</h4>
+                <p>Commercial Property Coatings, Sun Protection & Restoration.</p>
+            </a>
+        </div>
+
+        <!-- Dugouts (On-Deck Projects) -->
+        <div class="dugouts-section">
+            <h3 class="section-title" style="margin-bottom: 1rem; font-size: 1.5rem;">🏟️ The Dugout (On-Deck Projects)</h3>
+            <p class="text-center text-muted mb-4">Strategic growth engines currently warming up in the bullpen.</p>
+            
+            <div class="dugout-grid">
+                <div class="dugout-item">
+                    <h5>Engine 1 Recruiting Agency</h5>
+                    <p>Automated funnel builder for elite high school baseball recruits & college placement.</p>
+                </div>
+                <div class="dugout-item">
+                    <h5>HubSpot CRM Multi-Brand Loop</h5>
+                    <p>Automated task scheduling, property check-ins, and Telegram field reporting.</p>
+                </div>
+                <div class="dugout-item">
+                    <h5>Socialmonials AI Publishing</h5>
+                    <p>Cross-brand automated social media syndication across all 5 active workspaces.</p>
                 </div>
             </div>
         </div>
 
-        <div class="row">
-            <!-- Module 3: CoachingBio.com -->
-            <div class="col-md-6 mb-4">
-                <div class="module-card coaching-card">
-                    <h3 class="module-title">CoachingBio.com (Digital Authority)</h3>
-                    <ul class="metric-list">
-                        <li><span>Live Deployment:</span> <span class="badge-val text-success">Netlify (coachingbio.com)</span></li>
-                        <li><span>Supabase Storage:</span> <span class="badge-val">Configured & Ready</span></li>
-                        <li><span>Monetization Tiers:</span> <span class="badge-val">Rookie / All-Star / Grand Slam</span></li>
-                        <li><span>Recruiting Funnel:</span> <span class="badge-val text-success">Active Live Squeeze Page</span></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Module 4: Personal / MSV Operations -->
-            <div class="col-md-6 mb-4">
-                <div class="module-card msv-card">
-                    <h3 class="module-title">MSV & The Rock Baseball Club</h3>
-                    <ul class="metric-list">
-                        <li><span>The Rock (Summerlin):</span> <span class="badge-val">14U, 16U, 18U Varsity</span></li>
-                        <li><span>Sponsor Outreach:</span> <span class="badge-val">Commercial Ad Packages</span></li>
-                        <li><span>System RAM Load:</span> <span class="badge-val text-success">15.9 GiB Opt (NucBox K8 Plus)</span></li>
-                        <li><span>Open Loops Status:</span> <span class="badge-val text-warning">Active Tracking</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- Central Logs & Command Pulse -->
-        <div class="module-card logs-card p-4">
-            <h3 class="module-title mb-3">Operational Dispatch & System Pulse</h3>
-            <div id="log-output" class="log-console">
-                [SYSTEM READY] Empire Dashboard online. All agents synchronized across NucBox K8 Plus architecture.
-            </div>
-        </div>
+        <footer>
+            <p>&copy; 2026 Matty Evans / MattySells.Vegas. All Rights Reserved. • <a href="admin.html">🔒 Enter Operations Admin Back-End</a></p>
+        </footer>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
 </body>
 </html>
