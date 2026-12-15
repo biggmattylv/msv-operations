@@ -19,6 +19,9 @@
             box-shadow: 0 20px 50px rgba(0,0,0,0.9);
         }
         #protected-content { display: none; }
+        .form-check-input { background-color: #06080d; border-color: rgba(255,255,255,0.3); }
+        .form-check-input:checked { background-color: #10b981; border-color: #10b981; }
+        .completed-task { opacity: 0.5; text-decoration: line-through; }
     </style>
 </head>
 <body>
@@ -102,6 +105,57 @@
                 </div>
             </div>
 
+            <!-- Secure Open Loops & Checklists Section -->
+            <div class="module-card p-4 mb-4" style="border-top: 4px solid var(--gold-accent);">
+                <h3 class="module-title mb-3">🏟️ Secure Open Loops & Active Checklists</h3>
+                <p class="text-muted mb-4">Check off items as completed. States are saved automatically in your browser.</p>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3" id="item-loop1">
+                        <div class="form-check">
+                            <input class="form-check-input loop-check" type="checkbox" id="loop1" onchange="toggleLoop(1)">
+                            <label class="form-check-label fw-bold text-white ms-2" for="loop1">Engine 1 Recruiting Agency</label>
+                        </div>
+                        <p class="mt-2 mb-0 ps-4 text-muted" style="font-size: 0.85rem;">Automated funnel builder & landing pages for elite high school baseball recruits.</p>
+                    </div>
+                    <div class="col-md-4 mb-3" id="item-loop2">
+                        <div class="form-check">
+                            <input class="form-check-input loop-check" type="checkbox" id="loop2" onchange="toggleLoop(2)">
+                            <label class="form-check-label fw-bold text-white ms-2" for="loop2">HubSpot CRM Multi-Brand Loop</label>
+                        </div>
+                        <p class="mt-2 mb-0 ps-4 text-muted" style="font-size: 0.85rem;">Property check-ins (155 LV properties), task scheduling & Telegram reporting.</p>
+                    </div>
+                    <div class="col-md-4 mb-3" id="item-loop3">
+                        <div class="form-check">
+                            <input class="form-check-input loop-check" type="checkbox" id="loop3" onchange="toggleLoop(3)">
+                            <label class="form-check-label fw-bold text-white ms-2" for="loop3">Socialmonials AI Publishing</label>
+                        </div>
+                        <p class="mt-2 mb-0 ps-4 text-muted" style="font-size: 0.85rem;">Cross-brand automated social media syndication across all 5 workspaces.</p>
+                    </div>
+                    <div class="col-md-4 mb-3" id="item-loop4">
+                        <div class="form-check">
+                            <input class="form-check-input loop-check" type="checkbox" id="loop4" onchange="toggleLoop(4)">
+                            <label class="form-check-label fw-bold text-white ms-2" for="loop4">CoachingBio.com Scaling</label>
+                        </div>
+                        <p class="mt-2 mb-0 ps-4 text-muted" style="font-size: 0.85rem;">Expanding coach roster, digital authority cards & paid tier billing.</p>
+                    </div>
+                    <div class="col-md-4 mb-3" id="item-loop5">
+                        <div class="form-check">
+                            <input class="form-check-input loop-check" type="checkbox" id="loop5" onchange="toggleLoop(5)">
+                            <label class="form-check-label fw-bold text-white ms-2" for="loop5">The Rock Baseball Club</label>
+                        </div>
+                        <p class="mt-2 mb-0 ps-4 text-muted" style="font-size: 0.85rem;">Summerlin travel team prep (14U, 16U, 18U) & commercial sponsor packages.</p>
+                    </div>
+                    <div class="col-md-4 mb-3" id="item-loop6">
+                        <div class="form-check">
+                            <input class="form-check-input loop-check" type="checkbox" id="loop6" onchange="toggleLoop(6)">
+                            <label class="form-check-label fw-bold text-white ms-2" for="loop6">MMG Painting & Contracting</label>
+                        </div>
+                        <p class="mt-2 mb-0 ps-4 text-muted" style="font-size: 0.85rem;">Automating property estimates, sun protection bids & draft email protocol.</p>
+                    </div>
+                </div>
+            </div>
+
             <!-- Central Logs & Command Pulse -->
             <div class="module-card logs-card p-4">
                 <h3 class="module-title mb-3">Operational Dispatch & System Pulse</h3>
@@ -113,7 +167,6 @@
     </div>
 
     <script>
-        // Master PIN for Matty's Admin Terminal (PIN: 7021)
         const ADMIN_PIN = "7021";
 
         function verifyPin() {
@@ -132,10 +185,31 @@
             location.reload();
         }
 
+        function toggleLoop(id) {
+            const cb = document.getElementById('loop' + id);
+            const item = document.getElementById('item-loop' + id);
+            if (cb.checked) {
+                item.classList.add('completed-task');
+                localStorage.setItem('loop_' + id, 'true');
+            } else {
+                item.classList.remove('completed-task');
+                localStorage.setItem('loop_' + id, 'false');
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             if (sessionStorage.getItem('admin_auth') === 'true') {
                 document.getElementById('auth-gate').style.display = 'none';
                 document.getElementById('protected-content').style.display = 'block';
+            }
+            for (let i = 1; i <= 6; i++) {
+                const saved = localStorage.getItem('loop_' + i);
+                const cb = document.getElementById('loop' + i);
+                const item = document.getElementById('item-loop' + i);
+                if (saved === 'true') {
+                    cb.checked = true;
+                    item.classList.add('completed-task');
+                }
             }
         });
 
