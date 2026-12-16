@@ -91,6 +91,25 @@
         .second-base { top: 20px; left: calc(50% - 120px); border-top: 4px solid #10b981; }
         .third-base { top: calc(50% - 75px); left: 30px; border-top: 4px solid var(--blue-accent); }
 
+        /* Mobile Optimization: Symmetrical Stack */
+        @media (max-width: 768px) {
+            .baseball-diamond {
+                height: auto !important;
+                background: rgba(18, 20, 28, 0.95) !important;
+                padding: 1.5rem !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1.5rem !important;
+            }
+            .base-card {
+                position: relative !important;
+                inset: auto !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+        }
+
         /* Digital Tool Shed Section */
         .tools-section {
             background: rgba(18, 20, 28, 0.95);
