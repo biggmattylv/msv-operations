@@ -1,256 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Empire Command Center | Sophie & Sub-Agent Fleet HUD</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --bg-base: #06080d;
-            --bg-card: rgba(18, 22, 33, 0.85);
-            --border-neon: rgba(0, 243, 255, 0.25);
-            --cyan-glow: #00f3ff;
-            --red-glow: #ff3366;
-            --gold-glow: #f59e0b;
-            --success-glow: #10b981;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-        body { background-color: var(--bg-base); color: var(--text-main); min-height: 100vh; padding: 1.5rem; background-image: radial-gradient(circle at 50% 10%, rgba(0,243,255,0.06) 0%, transparent 60%); }
-        .container-fluid { max-width: 1600px; margin: 0 auto; }
-
-        h1, h2, h3, h4, h5, .orbitron { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
-
-        .top-nav {
-            background: var(--bg-card);
-            border: 1px solid var(--border-neon);
-            backdrop-filter: blur(12px);
-            border-radius: 12px;
-            padding: 1rem 1.5rem;
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .nav-brand { font-weight: 900; font-size: 1.2rem; color: var(--cyan-glow); text-decoration: none; text-transform: uppercase; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 1.5rem; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; transition: color 0.2s; }
-        .nav-links a:hover { color: var(--cyan-glow); }
-
-        .command-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-neon);
-            backdrop-filter: blur(16px);
-            border-radius: 16px;
-            padding: 1.8rem;
-            height: 100%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            position: relative;
-            overflow: hidden;
-        }
-        .command-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--cyan-glow), transparent);
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--success-glow);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 0.3rem 0.8rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-        .status-dot-pulse {
-            height: 8px; width: 8px; background-color: var(--success-glow); border-radius: 50%; display: inline-block; margin-right: 6px;
-            box-shadow: 0 0 8px var(--success-glow);
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.8; }
-            50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 12px var(--success-glow); }
-            100% { transform: scale(0.95); opacity: 0.8; }
-        }
-
-        .metric-card {
-            background: rgba(26, 32, 44, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            padding: 1.2rem;
-            text-align: center;
-        }
-        .metric-val { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--cyan-glow); }
-        .metric-lbl { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-top: 0.3rem; }
-
-        .terminal-box {
-            background: #020408;
-            border: 1px solid rgba(0, 243, 255, 0.2);
-            border-radius: 10px;
-            padding: 1rem;
-            font-family: monospace;
-            font-size: 0.8rem;
-            color: #34d399;
-            height: 260px;
-            overflow-y: auto;
-        }
-
-        .btn-cyber {
-            background: rgba(0, 243, 255, 0.1);
-            color: var(--cyan-glow);
-            border: 1px solid var(--cyan-glow);
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 600;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            transition: all 0.2s;
-        }
-        .btn-cyber:hover {
-            background: var(--cyan-glow);
-            color: #000;
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
-        }
-
-        .agent-node {
-            background: rgba(26, 32, 44, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-left: 4px solid var(--cyan-glow);
-            border-radius: 10px;
-            padding: 1rem;
-            margin-bottom: 0.8rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .agent-node.active { border-left-color: var(--success-glow); }
-        .agent-node.warning { border-left-color: var(--gold-glow); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homebase | mattysells.vegas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17212b;--muted:#66727d;--paper:#f7f4ed;--card:#fffdf8;--line:#ded8cb;--blue:#2459a6;--gold:#d59a2b;--green:#2e8b67;--rose:#a64d52;--shadow:0 12px 30px rgba(30,39,45,.08)}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#e9edf0 0%,#f7f4ed 52%,#e9e3d5 100%);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}.wrap{max-width:1420px;margin:auto;padding:28px}.mast{display:flex;justify-content:space-between;align-items:end;padding:8px 0 24px;border-bottom:2px solid var(--ink);gap:20px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700;color:var(--blue)}h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}h1{font-size:clamp(32px,4vw,56px);letter-spacing:-.05em}.sub{color:var(--muted);margin:8px 0 0;font-size:15px}.date{text-align:right;color:var(--muted);font-size:13px}.date strong{display:block;color:var(--ink);font-family:'Space Grotesk';font-size:20px}.grid{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:18px;margin-top:18px}.card{background:rgba(255,253,248,.9);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card h2{font-size:19px;margin-bottom:15px}.label{font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:var(--muted);margin:20px 0 9px}.label:first-child{margin-top:0}.planner{min-height:520px}.dayline{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #ebe6dc;align-items:flex-start}.dayline:last-child{border-bottom:0}.check{width:19px;height:19px;border:2px solid #b8b0a0;border-radius:5px;flex:0 0 auto;margin-top:1px}.item b{display:block;font-size:15px}.item span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.tag{display:inline-block;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:7px}.blue{color:var(--blue);background:#e8effb}.gold{color:#8a6319;background:#fff1c9}.green{color:#216b50;background:#e2f2eb}.rose{color:#864047;background:#f7e5e6}.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}.link{display:block;text-decoration:none;color:var(--ink);padding:14px;border:1px solid var(--line);border-radius:12px;background:#fffefa;transition:.18s}.link:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 6px 16px #2459a615}.link strong{display:block;font-size:14px}.link small{color:var(--muted);display:block;margin-top:4px}.lanes{display:grid;gap:10px}.lane{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #ebe6dc}.lane:last-child{border-bottom:0}.lane b{font-size:14px}.lane span{color:var(--muted);font-size:12px;display:block;margin-top:3px}.pill{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:5px 8px;border-radius:99px;white-space:nowrap}.online{background:#e2f2eb;color:#216b50}.ready{background:#e8effb;color:var(--blue)}.guard{background:#fff1c9;color:#8a6319}.footer{margin-top:18px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}.note{border-left:4px solid var(--gold);padding:12px 14px;background:#fff8e7;border-radius:8px;color:#5e4a20;font-size:13px;line-height:1.5}@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.planner{grid-row:span 2}}@media(max-width:650px){.wrap{padding:18px}.mast{align-items:flex-start;flex-direction:column}.date{text-align:left}.grid{display:block}.card{margin-bottom:16px}.planner{min-height:auto}.links{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-    <div class="container-fluid">
-        <!-- TOP NAVIGATION -->
-        <div class="top-nav">
-            <a href="homebase.html" class="nav-brand">⚡ mattysells.vegas // Empire HUD</a>
-            <div class="nav-links">
-                <a href="https://showcase.mattysells.vegas" target="_blank">Showcase Cards</a>
-                <a href="https://github.com/biggmattylv/msv-operations" target="_blank">GitHub Ops</a>
-            </div>
-        </div>
-
-        <!-- HERO HEADER -->
-        <div class="row mb-4 align-items-center">
-            <div class="col-md-8">
-                <span class="status-pill mb-2"><span class="status-dot-pulse"></span> COO Core Online // NucBox K8+ (GPT + Ollama)</span>
-                <h1 class="orbitron display-6 fw-bold text-uppercase mb-1">Sophie <span style="color: var(--cyan-glow);">Command Hierarchy</span></h1>
-                <p class="text-muted mb-0">Directing specialized sub-agents with Honcho cross-chat memory and Ollama/GPT execution engine.</p>
-            </div>
-            <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                <button class="btn btn-cyber me-2" onclick="location.reload()">Sync Telemetry</button>
-                <button class="btn btn-cyber" onclick="alert('Honcho Memory: Active across all chats. Sub-agent hierarchy nominal.')">Memory Status</button>
-            </div>
-        </div>
-
-        <!-- DASHBOARD GRID -->
-        <div class="row g-4">
-            <!-- LEFT COLUMN: DIRECTOR & SYSTEM METRICS -->
-            <div class="col-lg-4">
-                <div class="command-card mb-4 text-center">
-                    <img src="https://v3b.fal.media/files/b/0ab84ca8/JfdzJFLBylER4-lDCWXi0_bM09gofh.png" alt="Sophie Director" class="rounded-circle border border-info shadow mb-3" style="width: 110px; height: 110px; object-fit: cover;">
-                    <h4 class="orbitron fw-bold text-white mb-1">Sophie // COO Director</h4>
-                    <p class="text-muted small mb-3">Powered by GPT-4o & Ollama Local LLMs</p>
-                    <div class="row g-2">
-                        <div class="col-6">
-                            <div class="metric-card">
-                                <div class="metric-val">Honcho</div>
-                                <div class="metric-lbl">Cross-Chat Memory</div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="metric-card">
-                                <div class="metric-val">Active</div>
-                                <div class="metric-lbl">Telegram Listener</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="command-card">
-                    <h5 class="orbitron fw-bold text-white mb-3">Communication Channels</h5>
-                    <div class="d-grid gap-2">
-                        <div class="p-2 bg-dark rounded border border-secondary text-light small">
-                            <strong>📱 Telegram (Sophie.The.Great):</strong> Primary mobile channel for on-the-road commands and instant voice/text updates.
-                        </div>
-                        <div class="p-2 bg-dark rounded border border-secondary text-light small">
-                            <strong>💻 Command Center (mattysells.vegas):</strong> Desktop HUD for visual telemetry and sub-agent monitoring.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MIDDLE COLUMN: SUB-AGENT HIERARCHY -->
-            <div class="col-lg-5">
-                <div class="command-card h-100">
-                    <h5 class="orbitron fw-bold text-white mb-3">Sub-Agent Fleet Hierarchy</h5>
-                    <p class="text-muted small mb-3">Reporting directly to Sophie (COO):</p>
-                    
-                    <div class="agent-node active">
-                        <div>
-                            <h6 class="text-white fw-bold mb-0">Showcase Card Bot</h6>
-                            <small class="text-muted">Manages digital authority cards & Pro AI builder</small>
-                        </div>
-                        <span class="badge bg-success">Executing</span>
-                    </div>
-
-                    <div class="agent-node active">
-                        <div>
-                            <h6 class="text-white fw-bold mb-0">Seamless CRM Bot</h6>
-                            <small class="text-muted">155 Las Vegas properties & HubSpot sync</small>
-                        </div>
-                        <span class="badge bg-success">Polling</span>
-                    </div>
-
-                    <div class="agent-node warning">
-                        <div>
-                            <h6 class="text-white fw-bold mb-0">MMG Painting Ops Bot</h6>
-                            <small class="text-muted">Estimating & Draft-Only Email Guard</small>
-                        </div>
-                        <span class="badge bg-warning text-dark">Draft Mode</span>
-                    </div>
-
-                    <div class="agent-node">
-                        <div>
-                            <h6 class="text-white fw-bold mb-0">MSV Social Director Bot</h6>
-                            <small class="text-muted">Sociamonials multi-workspace queue</small>
-                        </div>
-                        <span class="badge bg-info text-dark">Standby</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- RIGHT COLUMN: LIVE EXECUTION STREAM -->
-            <div class="col-lg-3">
-                <div class="command-card h-100">
-                    <h5 class="orbitron fw-bold text-white mb-3">Sub-Agent Execution Stream</h5>
-                    <div class="terminal-box" id="terminalLog">
-[COO] Sophie initialized hierarchy.
-[MEM] Honcho cross-chat state loaded.
-[BOT-SHOWCASE] Verifying showcase.mattysells.vegas.
-[BOT-SEAMLESS] HubSpot CRM loop healthy.
-[BOT-MMG] Draft-Only email protocol enforced.
-[EXEC] Ready for Matty's next directive...
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</body>
-</html>
+<div class="wrap">
+<header class="mast"><div><div class="eyebrow">Matty's operating desk</div><h1>Homebase</h1><p class="sub">One page for the day. Quick views, quick routes, no second inbox.</p></div><div class="date"><strong id="today">Today</strong><span id="clock">Loading time…</span></div></header>
+<main class="grid">
+<section class="card planner"><div class="eyebrow">DayRunner page</div><h2>Today at a glance</h2>
+<div class="label">Director's desk</div>
+<div class="dayline"><div class="check"></div><div class="item"><b>Set the priority with Sophie</b><span>Use the existing Telegram or WebUI conversation. No duplicate intake form.</span><i class="tag blue">Command</i></div></div>
+<div class="dayline"><div class="check"></div><div class="item"><b>Seamless Flooring</b><span>Prioritize estimates, bid reviews, and property operations.</span><i class="tag green">Priority lane</i></div></div>
+<div class="dayline"><div class="check"></div><div class="item"><b>MMG Painting</b><span>Selected bids and estimating only. All outgoing email stays draft-only.</span><i class="tag gold">Guarded</i></div></div>
+<div class="label">Reference shelf</div>
+<div class="dayline"><div class="check"></div><div class="item"><b>Showcase cards</b><span>Current card platform at showcase.mattysells.vegas.</span><i class="tag rose">Current</i></div></div>
+<div class="dayline"><div class="check"></div><div class="item"><b>Open loops</b><span>Pending items remain in the operations queue—not another dashboard.</span><i class="tag blue">Review when needed</i></div></div>
+</section>
+<section class="card"><div class="eyebrow">Quick routes</div><h2>Open the right place</h2><div class="links">
+<a class="link" href="https://showcase.mattysells.vegas" target="_blank"><strong>Showcase</strong><small>Cards & profiles</small></a>
+<a class="link" href="https://github.com/biggmattylv/msv-operations" target="_blank"><strong>Operations Repo</strong><small>Code & deployments</small></a>
+<a class="link" href="https://mattysells.vegas" target="_blank"><strong>MSV Main Site</strong><small>Public home</small></a>
+<a class="link" href="https://www.google.com/calendar" target="_blank"><strong>Calendar</strong><small>Appointments & time</small></a>
+<a class="link" href="https://mail.google.com" target="_blank"><strong>Gmail</strong><small>Business communication</small></a>
+<a class="link" href="https://app.hubspot.com" target="_blank"><strong>HubSpot</strong><small>Seamless CRM</small></a>
+</div><div class="label">Operating rule</div><div class="note">If a workflow cannot run automatically, it gets lighter—or it gets removed. Homebase is a view and shortcut shelf, not another place to enter work.</div></section>
+<section class="card"><div class="eyebrow">System desk</div><h2>Who's doing what</h2><div class="lanes">
+<div class="lane"><div><b>Sophie / COO</b><span>Directs priorities and reviews results</span></div><em class="pill online">Online</em></div>
+<div class="lane"><div><b>GPT Worker</b><span>Complex builds, analysis, and execution</span></div><em class="pill online">Engine</em></div>
+<div class="lane"><div><b>Ollama</b><span>Local routine work on the NUC</span></div><em class="pill online">Ready</em></div>
+<div class="lane"><div><b>Honcho</b><span>Cross-chat memory layer</span></div><em class="pill ready">Memory</em></div>
+<div class="lane"><div><b>MMG email guard</b><span>Prevents automatic sending</span></div><em class="pill guard">Draft only</em></div>
+</div><div class="label">Communication</div><div class="note">Telegram is the mobile command line. WebUI is the deeper workbench. Both report into the same Sophie operating model.</div></section>
+</main>
+<footer class="footer"><span>mattysells.vegas / homebase</span><span>View only · no added intake layer</span></footer>
+</div>
+<script>function tick(){const d=new Date();document.getElementById('today').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});document.getElementById('clock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}tick();setInterval(tick,30000);</script>
+</body></html>
